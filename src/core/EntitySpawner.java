@@ -39,11 +39,11 @@ public class EntitySpawner
     }
     public void spawnEntity(EntityType type)
     {
-        var emptyPos = map.getEmptyPos();
-        if(emptyPos.size() > 0)
+        var emptyPositions = map.getEmptyPos();
+        if(emptyPositions.size() > 0)
         {
             Random random = new Random();
-            var pos = emptyPos.get(random.nextInt(emptyPos.size()));
+            var pos = emptyPositions.get(random.nextInt(emptyPositions.size()));
             map.addEntity(pos, type);
         }
     }

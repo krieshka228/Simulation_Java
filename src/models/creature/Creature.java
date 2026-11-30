@@ -13,9 +13,8 @@ public abstract class Creature extends Entity
     private int hp;
     private int moveSpeed;
     private List<Position> path;
-    public Creature(int hp, String symbol, int moveSpeed)
+    public Creature(int hp, int moveSpeed)
     {
-        super(symbol);
         this.hp = hp;
         this.moveSpeed = moveSpeed;
     }

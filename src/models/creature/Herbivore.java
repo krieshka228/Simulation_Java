@@ -9,11 +9,10 @@ import models.Grass;
 
 public final class Herbivore extends Creature
 {
-    private final static String HERBIVORE_SYMBOL = "🐰";
 
     public Herbivore(int hp, int moveSpeed)
     {
-        super(hp, HERBIVORE_SYMBOL, moveSpeed);
+        super(hp,moveSpeed);
     }
 
 

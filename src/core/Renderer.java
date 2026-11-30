@@ -1,6 +1,7 @@
 package core;
 
 import models.Entity;
+import models.EntitySprite;
 import models.Position;
 
 public class Renderer
@@ -25,7 +26,7 @@ public class Renderer
                 Position position = new Position(i,j);
                 Entity getEntity = map.tryGetEntity(position);
                 if(getEntity == null) System.out.print(EMPTY_CELL_SYMBOL);
-                else System.out.print(getEntity.getSymbol());
+                else System.out.print(EntitySprite.getSymbol(getEntity.getType()));
             }
         }
         startPause();

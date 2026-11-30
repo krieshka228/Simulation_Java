@@ -29,7 +29,6 @@ public class Simulation {
         renderer.drawMap();
         while (!isGameOver())
         {
-            stopSimulation();
             nextTurn();
         }
     }

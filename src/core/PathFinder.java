@@ -59,15 +59,11 @@ public class PathFinder {
     {
         Random random = new Random();
         var emptyPos = map.getEmptyPos();
-        if(emptyPos.size() < 1  || emptyPos == null)
-        {
-            return false;
-        }
-        var start  = emptyPos.get(random.nextInt(emptyPos.size()));
+        var start  = findStartPosition(map);
         Deque<Position> deque1 = new ArrayDeque<>();
         visited.clear();
 
-        deque1.add(start);
+        deque1.add(start.get());
         while(!deque1.isEmpty()) {
             node = deque1.removeFirst();
             if (nodeInVisited() || node == null) {
@@ -83,6 +79,22 @@ public class PathFinder {
             }
         }
         return visited.equals(new HashSet<>(emptyPos));
+
+    }
+    private Optional<Position> findStartPosition(WorldMap map)
+    {
+        Random random = new Random();
+        var emptyPositions = map.getEmptyPos();
+        List<Position> emptyPostions = emptyPositions;
+        if(emptyPostions.isEmpty())
+        {
+            return Optional.empty();
+        }
+        else
+        {
+            Optional<Position> startPos = Optional.ofNullable(emptyPostions.get(random.nextInt(emptyPostions.size())));
+            return  startPos;
+        }
 
     }
     public boolean isValidPos(Position pos, WorldMap map)

@@ -56,16 +56,17 @@ public class WorldMap {
     }
 
     public List<Position> getEmptyPos() {
-        List<Position> emptyPos = new ArrayList<>();
+        List<Position> emptyPositions = new ArrayList<>();
+        Optional<List<Position>> emptyPositionsOrNull;
         for (int x = 0; x < xMax; x++) {
             for (int y = 0; y < yMax; y++) {
                 Position currentPos = new Position(x, y);
                 if (isPosNull(currentPos)) {
-                    emptyPos.add(currentPos);
+                    emptyPositions.add(currentPos);
                 }
             }
         }
-        return emptyPos;
+        return emptyPositions;
     }
 
     public boolean isEntityNull(Entity currentEntity) {

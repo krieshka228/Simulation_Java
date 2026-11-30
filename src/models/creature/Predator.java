@@ -12,12 +12,10 @@ import java.util.List;
 
 public final class Predator extends Creature
 {
-    private final static String PREDATOR_SYMBOL = "🐺";
-
     private int damage;
     public Predator(int hp, int damage,int moveSpeed)
     {
-        super(hp, PREDATOR_SYMBOL, moveSpeed);
+        super(hp, moveSpeed);
         this.damage = damage;
     }
     public int getDamage()
