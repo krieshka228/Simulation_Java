@@ -5,10 +5,16 @@ import models.Position;
 
 public class Renderer
 {
+    private WorldMap map;
     private static final String CLEAR_BYTES = "\033c";
     private static final int TIME_PAUSE = 1000;
     private static final String EMPTY_CELL_SYMBOL = "🔲";
-    public void drawMap(WorldMap map)
+    public Renderer(WorldMap map)
+    {
+        this.map = map;
+    }
+
+    public void drawMap()
     {
         consoleClear();
         for(int i = 0; i < map.xMax; i++)

@@ -1,7 +1,7 @@
 package models;
 
 public class Rock extends Entity {
-    private final static String ROCK_SYMBOL = "🪨";
+    private final static String ROCK_SYMBOL = "🗿";
 
     public Rock()
     {

@@ -6,5 +6,6 @@ public enum EntityType
         PREDATOR,
         GRASS,
         ROCK,
-        TREE
+        TREE,
+        CREATURE
 }

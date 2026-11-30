@@ -9,4 +9,5 @@ public class SimulationConfig
     public final static int MOVE_SPEED_HERBIVORE = 1;
     public final static int MOVE_SPEED_PREDATOR = 1;
     public final static int DAMAGE_FOR_PREDATOR = 2;
+    public final static double FILL_RATIO  = 0.3;
 }

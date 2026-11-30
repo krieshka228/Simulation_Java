@@ -60,7 +60,7 @@ public class WorldMap {
         for (int x = 0; x < xMax; x++) {
             for (int y = 0; y < yMax; y++) {
                 Position currentPos = new Position(x, y);
-                if (isPosNull(currentPos) || Grass.class.isInstance(tryGetEntity(currentPos))) {
+                if (isPosNull(currentPos)) {
                     emptyPos.add(currentPos);
                 }
             }
@@ -82,15 +82,15 @@ public class WorldMap {
             }
         }
     }
-    public <T extends Entity> List<Entity> getEntityOfType(EntityType type)
+    public <T extends Entity> List<T> getEntityOfType(Class<T> clazz)
     {
         List<Entity> entities = getEntityes();
-        List<Entity> targetEntities = new ArrayList<>();
+        List<T> targetEntities = new ArrayList<>();
         for(var entity : entities)
         {
-            if(type == entity.getType())
+            if(clazz.isInstance(entity))
             {
-                targetEntities.add(entity);
+                targetEntities.add(clazz.cast(entity));
             }
         }
         return targetEntities;

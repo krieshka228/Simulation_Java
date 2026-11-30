@@ -27,7 +27,7 @@ public class PathFinder {
             path = deque.removeFirst();
             node = path.get(path.size() - 1);
 
-            if(nodeInVisited())
+            if(nodeInVisited() || node == null)
             {
                 continue;
             }
@@ -53,12 +53,16 @@ public class PathFinder {
 
             }
         }
-        return null;
+        return Collections.emptyList();
     }
     public boolean isValidSpawn(WorldMap map)
     {
         Random random = new Random();
         var emptyPos = map.getEmptyPos();
+        if(emptyPos.size() < 1  || emptyPos == null)
+        {
+            return false;
+        }
         var start  = emptyPos.get(random.nextInt(emptyPos.size()));
         Deque<Position> deque1 = new ArrayDeque<>();
         visited.clear();
@@ -66,12 +70,12 @@ public class PathFinder {
         deque1.add(start);
         while(!deque1.isEmpty()) {
             node = deque1.removeFirst();
-            if (nodeInVisited()) {
+            if (nodeInVisited() || node == null) {
                 continue;
             }
             visited.add(node);
             for (var neighb : getNeighbors(node)) {
-                if (isValidPos(neighb, map) && isEmptyCellOrGrass(neighb, map))
+                if (isValidPos(neighb, map) && isEmptyCell(neighb, map))
                 {
                     deque1.add(neighb);
                 }
@@ -102,9 +106,9 @@ public class PathFinder {
         }
         return map.isPosNull(currentNeibgh);
     }
-    private boolean isEmptyCellOrGrass(Position currentNeibgh, WorldMap map)
+    private boolean isEmptyCell(Position currentNeibgh, WorldMap map)
     {
-        return map.isPosNull(currentNeibgh) || Grass.class.isInstance(map.tryGetEntity(currentNeibgh));
+        return map.isPosNull(currentNeibgh);
     }
     private boolean nodeInVisited()
     {

@@ -1,5 +1,6 @@
 package core;
 
+import config.SimulationConfig;
 import models.*;
 
 import java.util.Random;
@@ -7,17 +8,16 @@ import java.util.Random;
 public class EntitySpawner
 {
     private WorldMap map;
-    private PathFinder pathFinder;
-    public EntitySpawner(WorldMap map, PathFinder pathFinder)
+    public EntitySpawner(WorldMap map)
     {
         this.map = map;
-        this.pathFinder = pathFinder;
     }
 
     public void spawnStaticObject(EntityType type)
     {
         Random random = new Random();
-        for(int i = 1; i < random.nextInt(map.xMax * map.yMax); i++)
+        int count = random.nextInt(getMaxQuantityStaticObject());
+        for(int i = 0; i < count; i++)
         {
             spawnEntity(type);
         }
@@ -28,6 +28,7 @@ public class EntitySpawner
         spawnStaticObject(EntityType.GRASS);
         spawnStaticObject(EntityType.TREE);
     }
+    public void spawnGrass() { spawnEntity(EntityType.GRASS); }
     public void spawnHerbivore()
     {
         spawnEntity(EntityType.HERBIVORE);
@@ -45,6 +46,9 @@ public class EntitySpawner
             var pos = emptyPos.get(random.nextInt(emptyPos.size()));
             map.addEntity(pos, type);
         }
-
+    }
+    private int getMaxQuantityStaticObject()
+    {
+        return (int)(map.xMax * map.yMax * SimulationConfig.FILL_RATIO / 3);
     }
 }

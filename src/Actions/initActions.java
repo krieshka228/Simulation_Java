@@ -22,11 +22,14 @@ public class initActions implements Action
     }
     private void initMap()
     {
+        int k = 0;
         do {
             map.clearMap();
             entitySpawner.spawnStaticObjects();
             entitySpawner.spawnHerbivore();
             entitySpawner.spawnPredator();
+            k++;
+            System.out.println(k);
         }while (!pathFinder.isValidSpawn(map));
     }
 
