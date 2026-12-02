@@ -1,20 +1,22 @@
 package core;
-import java.util.*;
 
-import Actions.Action;
 import Actions.initActions;
 import Actions.turnActions;
-import models.*;
-import models.creature.Creature;
 import models.creature.Herbivore;
 import models.creature.Predator;
 
-public class Simulation {
+import java.io.IOException;
+
+public class Simulation implements Runnable {
     private WorldMap map;
     private Renderer renderer;
     private PathFinder pathFinder = new PathFinder();
     private initActions initActions;
     private turnActions  turnActions;
+    private Thread simulationThread;
+    private volatile boolean running;
+    private volatile boolean paused;
+    private Object pauseLock;
 
     public Simulation(int xMax, int yMax) {
         map = new WorldMap(xMax, yMax);
@@ -22,14 +24,52 @@ public class Simulation {
         EntitySpawner entitySpawner = new EntitySpawner(map);
         initActions = new initActions(map, entitySpawner, pathFinder);
         turnActions = new turnActions(map,pathFinder,renderer);
+        simulationThread = new Thread(this);
+        running = false;
+        paused = false;
+        pauseLock = new Object();
     }
-
-    public void startSimulation() {
+    public void run()
+    {
         initActions.execute();
         renderer.drawMap();
-        while (!isGameOver())
+        while(running && !isGameOver())
         {
             nextTurn();
+            renderer.drawMap();
+            if(paused)
+            {
+                synchronized (pauseLock)
+                {
+                    try {
+                        pauseLock.wait();
+                    }catch (InterruptedException e)
+                    {
+                       return;
+                    }
+                }
+            }
+        }
+    }
+
+    public void startSimulation()
+    {
+        running = true;
+        simulationThread.start();
+    }
+    public void setPaused()
+    {
+        if(paused)
+        {
+            paused = false;
+            synchronized (pauseLock)
+            {
+                pauseLock.notifyAll();
+            }
+        }
+        else
+        {
+            paused = true;
         }
     }
     private void nextTurn()
@@ -50,9 +90,23 @@ public class Simulation {
         }
         return herbIsOver || predIsOver;
     }
-    private void stopSimulation()
-    {
-        Scanner scanner = new Scanner(System.in);
-        String str = scanner.nextLine();
+    public void pauseSimulation()
+    throws IOException {
+
+            int input;
+            while(true)
+            {
+                if(running) {
+                    input = System.in.read();
+                    if (input == 10) {
+                        setPaused();
+                    }
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+        }
     }
-}

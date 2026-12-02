@@ -54,7 +54,6 @@ public class turnActions implements Action
             }
             goEat(creature);
         }
-        renderer.drawMap();
 
     }
     private int addPath(Creature currentCreature, Entity targetEntity, int min)

@@ -13,9 +13,18 @@ public enum EntitySprite
     T("🌳");
 
     private final String symbol;
-    private EntitySprite(String symbol)
+    EntitySprite(String symbol)
     {
         this.symbol = symbol;
+    }
+    public String symbol()
+    {
+        return symbol;
+    }
+    @Override
+    public String toString()
+    {
+        return  symbol;
     }
     public static EntitySprite getSymbol(EntityType type)
     {
