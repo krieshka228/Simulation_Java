@@ -1,9 +1,8 @@
 package models.creature;
 
-import core.EntitySpawner;
-import core.WorldMap;
+import utils.EntitySpawner;
+import models.WorldMap;
 import models.Entity;
-import models.EntityType;
 import models.Position;
 
 import java.util.List;

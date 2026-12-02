@@ -1,9 +1,8 @@
-package core;
+package utils;
 
-import models.Grass;
+import models.WorldMap;
 import models.Position;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 public class PathFinder {

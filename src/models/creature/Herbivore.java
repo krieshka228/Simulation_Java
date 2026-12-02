@@ -1,11 +1,10 @@
 package models.creature;
 
 import config.SimulationConfig;
-import core.EntitySpawner;
-import core.WorldMap;
+import utils.EntitySpawner;
+import models.WorldMap;
 import models.Entity;
 import models.EntityType;
-import models.Grass;
 
 public final class Herbivore extends Creature
 {

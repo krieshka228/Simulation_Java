@@ -1,5 +1,6 @@
-package core;
+package utils;
 
+import models.WorldMap;
 import models.Entity;
 import models.EntitySprite;
 import models.Position;

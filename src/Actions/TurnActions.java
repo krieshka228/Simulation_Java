@@ -1,9 +1,9 @@
 package Actions;
 
-import core.EntitySpawner;
-import core.PathFinder;
-import core.Renderer;
-import core.WorldMap;
+import utils.EntitySpawner;
+import utils.PathFinder;
+import utils.Renderer;
+import models.WorldMap;
 import models.Entity;
 import models.EntityType;
 import models.Grass;

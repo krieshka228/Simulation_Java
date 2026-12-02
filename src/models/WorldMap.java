@@ -1,6 +1,4 @@
-package core;
-
-import models.*;
+package models;
 
 import java.util.*;
 

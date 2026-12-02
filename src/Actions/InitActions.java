@@ -1,6 +1,8 @@
 package Actions;
 
-import core.*;
+import models.WorldMap;
+import utils.EntitySpawner;
+import utils.PathFinder;
 
 public class InitActions implements Action
 {

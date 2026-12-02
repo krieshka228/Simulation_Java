@@ -2,8 +2,12 @@ package core;
 
 import Actions.InitActions;
 import Actions.TurnActions;
+import models.WorldMap;
 import models.creature.Herbivore;
 import models.creature.Predator;
+import utils.EntitySpawner;
+import utils.PathFinder;
+import utils.Renderer;
 
 import java.io.IOException;
 

@@ -1,14 +1,10 @@
 package models.creature;
 
 import config.SimulationConfig;
-import core.EntitySpawner;
-import core.WorldMap;
+import utils.EntitySpawner;
+import models.WorldMap;
 import models.Entity;
 import models.EntityType;
-import models.Grass;
-import models.Position;
-
-import java.util.List;
 
 public final class Predator extends Creature
 {

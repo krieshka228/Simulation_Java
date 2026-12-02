@@ -1,6 +1,7 @@
-package core;
+package utils;
 
 import config.SimulationConfig;
+import models.WorldMap;
 import models.*;
 
 import java.util.Random;
