@@ -17,7 +17,7 @@ public class EntitySpawner
     public void spawnStaticObject(EntityType type)
     {
         Random random = new Random();
-        int count = random.nextInt(getMaxQuantityStaticObject());
+        int count = 1 + random.nextInt(getMaxQuantityStaticObject());
         for(int i = 0; i < count; i++)
         {
             spawnEntity(type);

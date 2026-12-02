@@ -8,7 +8,9 @@ public class Program {
     {
         Simulation simulation = new Simulation(10,10);
         simulation.startSimulation();
-        simulation.pauseSimulation();
+        Thread thread = new Thread(() -> simulation.pauseSimulation());
+        thread.setDaemon(true);
+        thread.start();
 
 
     }

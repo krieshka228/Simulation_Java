@@ -22,6 +22,7 @@ public class Simulation implements Runnable {
     private volatile boolean paused;
     private Object pauseLock;
     private static final int ENTER_SYMBOL = 10;
+    public static int counter;
 
     public Simulation(int xMax, int yMax) {
         map = new WorldMap(xMax, yMax);
@@ -36,12 +37,18 @@ public class Simulation implements Runnable {
     }
     public void run()
     {
+        counter = 0;
         initActions.execute();
-        renderer.drawMap();
-        while(running && !isGameOver())
+        while(running)
         {
             nextTurn();
             renderer.drawMap();
+            counter++;
+            if(isGameOver())
+            {
+                running = false;
+                continue;
+            }
             if(paused)
             {
                 synchronized (pauseLock)
@@ -54,6 +61,7 @@ public class Simulation implements Runnable {
                     }
                 }
             }
+
         }
     }
 
@@ -95,20 +103,19 @@ public class Simulation implements Runnable {
         }
         return herbIsOver || predIsOver;
     }
-    public void pauseSimulation() throws IOException {
+    public void pauseSimulation(){
             int input;
-            while(true)
+            while(running)
             {
-                if(running) {
-
+                try {
                     input = System.in.read();
-                    if (input == ENTER_SYMBOL) {
-                        setPaused();
-                    }
-                }
-                else
+                }catch (IOException e)
                 {
                     return;
+                }
+
+                if (input == ENTER_SYMBOL) {
+                    setPaused();
                 }
             }
 
