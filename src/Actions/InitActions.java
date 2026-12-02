@@ -1,15 +1,14 @@
 package Actions;
 
 import core.*;
-import models.EntityType;
 
-public class initActions implements Action
+public class InitActions implements Action
 {
     private WorldMap map;
     private EntitySpawner entitySpawner;
     private PathFinder pathFinder;
 
-    public initActions(WorldMap map, EntitySpawner entitySpawner, PathFinder pathFinder)
+    public InitActions(WorldMap map, EntitySpawner entitySpawner, PathFinder pathFinder)
     {
         this.entitySpawner = entitySpawner;
         this.map = map;

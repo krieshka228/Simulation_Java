@@ -10,6 +10,7 @@ public class Renderer
     private static final String CLEAR_BYTES = "\033c";
     private static final int TIME_PAUSE = 1000;
     private static final String EMPTY_CELL_SYMBOL = "🔲";
+    private static final String TEXT_FOR_PAUSE = "Нажмите enter для паузы или запуска симуляции.";
     public Renderer(WorldMap map)
     {
         this.map = map;
@@ -29,7 +30,10 @@ public class Renderer
                 else System.out.print(EntitySprite.getSymbol(getEntity.getType()));
             }
         }
+        System.out.println();
+        System.out.println(TEXT_FOR_PAUSE);
         startPause();
+
     }
     private void consoleClear()
     {

@@ -1,7 +1,7 @@
 package core;
 
-import Actions.initActions;
-import Actions.turnActions;
+import Actions.InitActions;
+import Actions.TurnActions;
 import models.creature.Herbivore;
 import models.creature.Predator;
 
@@ -11,19 +11,20 @@ public class Simulation implements Runnable {
     private WorldMap map;
     private Renderer renderer;
     private PathFinder pathFinder = new PathFinder();
-    private initActions initActions;
-    private turnActions  turnActions;
+    private InitActions initActions;
+    private TurnActions turnActions;
     private Thread simulationThread;
     private volatile boolean running;
     private volatile boolean paused;
     private Object pauseLock;
+    private static final int ENTER_SYMBOL = 10;
 
     public Simulation(int xMax, int yMax) {
         map = new WorldMap(xMax, yMax);
         renderer = new Renderer(map);
         EntitySpawner entitySpawner = new EntitySpawner(map);
-        initActions = new initActions(map, entitySpawner, pathFinder);
-        turnActions = new turnActions(map,pathFinder,renderer);
+        initActions = new InitActions(map, entitySpawner, pathFinder);
+        turnActions = new TurnActions(map,pathFinder,renderer);
         simulationThread = new Thread(this);
         running = false;
         paused = false;
@@ -90,15 +91,14 @@ public class Simulation implements Runnable {
         }
         return herbIsOver || predIsOver;
     }
-    public void pauseSimulation()
-    throws IOException {
-
+    public void pauseSimulation() throws IOException {
             int input;
             while(true)
             {
                 if(running) {
+
                     input = System.in.read();
-                    if (input == 10) {
+                    if (input == ENTER_SYMBOL) {
                         setPaused();
                     }
                 }

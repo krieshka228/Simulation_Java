@@ -23,7 +23,7 @@ public class WorldMap {
         entityesByPosition.put(position, newEntity);
     }
 
-    public void putPos(Entity entity, Position newPos) {
+    public void setPos(Entity entity, Position newPos) {
         var pos = tryGetPosEntity(entity);
         entityesByPosition.remove(pos);
         entityesByPosition.put(newPos, entity);
@@ -67,10 +67,6 @@ public class WorldMap {
             }
         }
         return emptyPositions;
-    }
-
-    public boolean isEntityNull(Entity currentEntity) {
-        return currentEntity == null;
     }
     public void clearMap()
     {

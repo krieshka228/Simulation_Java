@@ -55,7 +55,7 @@ public final class Predator extends Creature
         for(int i = 0; i < this.getMoveSpeed(); i++)
         {
             var onePos = path.removeFirst();
-            map.putPos(this, onePos);
+            map.setPos(this, onePos);
             takeDamage();
         }
     }

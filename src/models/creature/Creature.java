@@ -42,7 +42,7 @@ public abstract class Creature extends Entity
         for(int i = 0; i < moveSpeed; i++)
         {
             var onePos = path.removeFirst();
-            map.putPos(this, onePos);
+            map.setPos(this, onePos);
         }
     }
     public abstract void takeDamage();

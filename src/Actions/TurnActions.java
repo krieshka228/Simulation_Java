@@ -7,7 +7,6 @@ import core.WorldMap;
 import models.Entity;
 import models.EntityType;
 import models.Grass;
-import models.Position;
 import models.creature.Creature;
 import models.creature.Herbivore;
 import models.creature.Predator;
@@ -15,7 +14,7 @@ import models.creature.Predator;
 import java.util.ArrayList;
 import java.util.List;
 
-public class turnActions implements Action
+public class TurnActions implements Action
 {
     private WorldMap map;
     private PathFinder pathFinder;
@@ -25,7 +24,7 @@ public class turnActions implements Action
     private Renderer renderer;
     private List<Creature> creatures;
     private EntitySpawner entitySpawner;
-    public turnActions(WorldMap map, PathFinder pathFinder, Renderer renderer)
+    public TurnActions(WorldMap map, PathFinder pathFinder, Renderer renderer)
     {
         this.map = map;
         this.renderer = renderer;
