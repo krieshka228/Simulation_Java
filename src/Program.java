@@ -11,7 +11,5 @@ public class Program {
         Thread thread = new Thread(() -> simulation.pauseSimulation());
         thread.setDaemon(true);
         thread.start();
-
-
     }
 }
