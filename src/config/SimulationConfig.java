@@ -10,4 +10,6 @@ public class SimulationConfig
     public final static int MOVE_SPEED_PREDATOR = 1;
     public final static int DAMAGE_FOR_PREDATOR = 2;
     public final static double FILL_RATIO  = 0.3;
+    public final static int MAP_XMAX = 10;
+    public final static int MAP_YMAX = 10;
 }

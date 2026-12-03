@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class Program {
     public static void main(String args[]) throws IOException
     {
-        Simulation simulation = new Simulation(10,10);
+        Simulation simulation = new Simulation();
         simulation.startSimulation();
         Thread thread = new Thread(() -> simulation.pauseSimulation());
         thread.setDaemon(true);

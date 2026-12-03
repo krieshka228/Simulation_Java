@@ -2,6 +2,7 @@ package core;
 
 import Actions.InitActions;
 import Actions.TurnActions;
+import config.SimulationConfig;
 import models.WorldMap;
 import models.creature.Herbivore;
 import models.creature.Predator;
@@ -24,8 +25,8 @@ public class Simulation implements Runnable {
     private static final int ENTER_SYMBOL = 10;
     public static int counter;
 
-    public Simulation(int xMax, int yMax) {
-        map = new WorldMap(xMax, yMax);
+    public Simulation() {
+        map = new WorldMap(SimulationConfig.MAP_XMAX, SimulationConfig.MAP_YMAX);
         renderer = new Renderer(map);
         EntitySpawner entitySpawner = new EntitySpawner(map);
         initActions = new InitActions(map, entitySpawner, pathFinder);
