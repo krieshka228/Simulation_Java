@@ -4,37 +4,44 @@ import java.util.*;
 
 public class WorldMap {
     private Map<Position, Entity> entityesByPosition = new HashMap<>();
-    public final int xMax;
-    public final int yMax;
+    private final int width;
+    private final int height;
 
-    public WorldMap(int xMax, int yMax) {
-        this.xMax = xMax;
-        this.yMax = yMax;
+    public WorldMap(int width, int height) {
+        this.width = width;
+        this.height = height;
     }
 
-    public Entity tryGetEntity(Position position) {
+    public Entity GetEntity(Position position) {
         return entityesByPosition.get(position);
     }
 
-    public void addEntity(Position position, EntityType type) {
-        Entity newEntity = EntityFactory.create(type);
-        entityesByPosition.put(position, newEntity);
+    public void addEntity(Position position, Entity entity) {
+        entityesByPosition.put(position, entity);
     }
 
     public void setPos(Entity entity, Position newPos) {
-        var pos = tryGetPosEntity(entity);
+        var pos = GetPosEntity(entity);
         entityesByPosition.remove(pos);
         entityesByPosition.put(newPos, entity);
     }
 
-    public Position tryGetPosEntity(Entity entity) {
+    public Optional<Position> GetPosEntity(Entity entity) {
         for (var key : entityesByPosition.entrySet()) {
             var value = key.getValue();
             if (value.equals(entity)) {
-                return key.getKey();
+                Optional<Position> pos = Optional.ofNullable(key.getKey());
+                if(pos.isEmpty())
+                {
+                    return Optional.empty();
+                }
+                else
+                {
+                    return pos;
+                }
             }
         }
-        return null;
+        return Optional.empty();
     }
 
     public List<Entity> getEntityes() {
@@ -46,37 +53,9 @@ public class WorldMap {
     }
 
     public void removeEntity(Entity entity) {
-        entityesByPosition.remove(tryGetPosEntity(entity));
+        entityesByPosition.remove(GetPosEntity(entity));
     }
 
-    public boolean isPosNull(Position pos) {
-        return entityesByPosition.get(pos) == null;
-    }
-
-    public List<Position> getEmptyPos() {
-        List<Position> emptyPositions = new ArrayList<>();
-        Optional<List<Position>> emptyPositionsOrNull;
-        for (int x = 0; x < xMax; x++) {
-            for (int y = 0; y < yMax; y++) {
-                Position currentPos = new Position(x, y);
-                if (isPosNull(currentPos)) {
-                    emptyPositions.add(currentPos);
-                }
-            }
-        }
-        return emptyPositions;
-    }
-    public void clearMap()
-    {
-        var entities = getEntityes();
-        if(entities.size() > 0)
-        {
-            for(var currentEntity : entities)
-            {
-                removeEntity(currentEntity);
-            }
-        }
-    }
     public <T extends Entity> List<T> getEntityOfType(Class<T> clazz)
     {
         List<Entity> entities = getEntityes();
@@ -89,6 +68,14 @@ public class WorldMap {
             }
         }
         return targetEntities;
+    }
+    public int getWidth()
+    {
+        return width;
+    }
+    public int getHeight()
+    {
+        return height;
     }
 }
 

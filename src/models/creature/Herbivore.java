@@ -1,6 +1,5 @@
 package models.creature;
 
-import config.SimulationConfig;
 import utils.EntitySpawner;
 import models.WorldMap;
 import models.Entity;
@@ -8,6 +7,8 @@ import models.EntityType;
 
 public final class Herbivore extends Creature
 {
+    private static final int HP_HERBIVORE = 20;
+    private final int DAMAGE_PREDATOR = 10;
 
     public Herbivore(int hp, int moveSpeed)
     {
@@ -21,19 +22,19 @@ public final class Herbivore extends Creature
     }
     public void takeDamage()
     {
-        var newHp = getHp() - SimulationConfig.DAMAGE_PREDATOR;
+        var newHp = getHp() - DAMAGE_PREDATOR;
         setHp(newHp);
     }
-    public void makeBite(Entity entity, WorldMap map, EntitySpawner entitySpawner)
+    public void makeBite(Entity entity, WorldMap map)
     {
         var currentHp = getHp();
-        var newHp = currentHp + SimulationConfig.DAMAGE_PREDATOR;
-        if(newHp > SimulationConfig.HP_HERBIVORE)
+        var newHp = currentHp + DAMAGE_PREDATOR;
+        if(newHp > HP_HERBIVORE)
         {
-            setHp(SimulationConfig.HP_HERBIVORE);
+            setHp(HP_HERBIVORE);
             map.removeEntity(entity);
-            entitySpawner.spawnGrass();
-            entitySpawner.spawnHerbivore();
+            EntitySpawner.spawnGrass(map);
+            EntitySpawner.spawnHerbivore(map);
         }
         else
         {

@@ -1,8 +1,7 @@
-package Actions;
+package actions;
 
 import utils.EntitySpawner;
-import utils.PathFinder;
-import utils.Renderer;
+import utils.BfsPathFinder;
 import models.WorldMap;
 import models.Entity;
 import models.EntityType;
@@ -17,19 +16,13 @@ import java.util.List;
 public class TurnActions implements Action
 {
     private WorldMap map;
-    private PathFinder pathFinder;
     private List<Herbivore>  herbivores;
     private List<Predator>  predators;
     private List<Grass> grasses;
-    private Renderer renderer;
     private List<Creature> creatures;
-    private EntitySpawner entitySpawner;
-    public TurnActions(WorldMap map, PathFinder pathFinder, Renderer renderer)
+    public TurnActions(WorldMap map)
     {
         this.map = map;
-        this.renderer = renderer;
-        this.pathFinder = pathFinder;
-        this.entitySpawner = new EntitySpawner(map);
     }
     public void execute()
     {
@@ -57,9 +50,9 @@ public class TurnActions implements Action
     }
     private int addPath(Creature currentCreature, Entity targetEntity, int min)
     {
-        var start = map.tryGetPosEntity(currentCreature);
-        var end = map.tryGetPosEntity(targetEntity);
-        var path = pathFinder.bfs(map, start, end);
+        var start = map.GetPosEntity(currentCreature).get();
+        var end = map.GetPosEntity(targetEntity).get();
+        var path = BfsPathFinder.find(map, start, end);
         if(path != null && path.size() < min)
         {
             min = path.size();
@@ -96,16 +89,16 @@ public class TurnActions implements Action
     }
     private void goEat(Creature creature)
     {
-        var neiborghsPos = pathFinder.getNeighbors(map.tryGetPosEntity(creature));
+        var neiborghsPos = BfsPathFinder.getNeighbors(map.GetPosEntity(creature).get());
         if(creature.getType() == EntityType.HERBIVORE)
         {
             var currentHerbivore = (Herbivore) creature;
             for(var neibghPos : neiborghsPos)
             {
-                var neibgh = map.tryGetEntity(neibghPos);
+                var neibgh = map.GetEntity(neibghPos);
                 if(Grass.class.isInstance(neibgh))
                 {
-                    currentHerbivore.makeBite(neibgh, map, entitySpawner);
+                    currentHerbivore.makeBite(neibgh, map);
                 }
             }
         }
@@ -114,10 +107,10 @@ public class TurnActions implements Action
             var currentPredator = (Predator) creature;
             for(var neibghPos : neiborghsPos)
             {
-                var neibgh = map.tryGetEntity(neibghPos);
+                var neibgh = map.GetEntity(neibghPos);
                 if(Herbivore.class.isInstance(neibgh))
                 {
-                    currentPredator.makeBite(neibgh, map, entitySpawner);
+                    currentPredator.makeBite(neibgh, map);
                 }
             }
         }

@@ -5,15 +5,20 @@ import models.Position;
 
 import java.util.*;
 import java.util.List;
-public class PathFinder {
 
-    private Deque<List<Position>> deque = new ArrayDeque<>();
-    private Set<Position> visited = new HashSet<>();
-    private List<Position> startL = new ArrayList<>();
-    private List<Position> path;
-    private Position node;
+import static utils.WorldMapUtils.getEmptyPos;
+import static utils.WorldMapUtils.isEmpty;
 
-    public List<Position> bfs(WorldMap map, Position start, Position end)
+public final class BfsPathFinder {
+
+    private static Deque<List<Position>> deque = new ArrayDeque<>();
+    private static Set<Position> visited = new HashSet<>();
+    private static List<Position> startL = new ArrayList<>();
+    private static List<Position> path;
+    private static Position node;
+    private BfsPathFinder(){}
+
+    public static List<Position> find(WorldMap map, Position start, Position end)
     {
         deque.clear();
         visited.clear();
@@ -41,23 +46,22 @@ public class PathFinder {
             {
                 if(isValidPos(neighb, map) && isEmptyCellOrTarget(neighb,map,end))
                 {
-                    List<Position> newPath = new ArrayList<>();
+                    List<Position> nextPath = new ArrayList<>();
                     for (int i = 0; i < path.size(); i++)
                     {
-                        newPath.add(path.get(i));
+                        nextPath.add(path.get(i));
                     }
-                    newPath.add(neighb);
-                    deque.add(newPath);
+                    nextPath.add(neighb);
+                    deque.add(nextPath);
                 }
 
             }
         }
         return Collections.emptyList();
     }
-    public boolean isValidSpawn(WorldMap map)
+    public static boolean isValidSpawn(WorldMap map)
     {
-        Random random = new Random();
-        var emptyPos = map.getEmptyPos();
+        var emptyPos = getEmptyPos(map);
         var start  = findStartPosition(map);
         Deque<Position> deque1 = new ArrayDeque<>();
         visited.clear();
@@ -70,7 +74,7 @@ public class PathFinder {
             }
             visited.add(node);
             for (var neighb : getNeighbors(node)) {
-                if (isValidPos(neighb, map) && isEmptyCell(neighb, map))
+                if (isValidPos(neighb, map) && isEmpty(neighb, map))
                 {
                     deque1.add(neighb);
                 }
@@ -80,10 +84,10 @@ public class PathFinder {
         return visited.equals(new HashSet<>(emptyPos));
 
     }
-    private Optional<Position> findStartPosition(WorldMap map)
+    private static Optional<Position> findStartPosition(WorldMap map)
     {
         Random random = new Random();
-        var emptyPositions = map.getEmptyPos();
+        var emptyPositions = getEmptyPos(map);
         List<Position> emptyPostions = emptyPositions;
         if(emptyPostions.isEmpty())
         {
@@ -96,11 +100,11 @@ public class PathFinder {
         }
 
     }
-    public boolean isValidPos(Position pos, WorldMap map)
+    public static boolean isValidPos(Position pos, WorldMap map)
     {
-        return pos.x() < map.xMax && pos.x() >= 0 && pos.y() < map.yMax && pos.y() >= 0;
+        return pos.x() < map.getWidth() && pos.x() >= 0 && pos.y() < map.getHeight() && pos.y() >= 0;
     }
-    public List<Position> getNeighbors(Position node)
+    public static List<Position> getNeighbors(Position node)
     {
         List<Position> neighbors = new ArrayList<>();
         neighbors.add(new Position(node.x() - 1, node.y()));
@@ -109,19 +113,15 @@ public class PathFinder {
         neighbors.add(new Position(node.x(), node.y() + 1));
         return neighbors;
     }
-    private boolean isEmptyCellOrTarget(Position currentNeibgh, WorldMap map, Position endPos)
+    private static boolean isEmptyCellOrTarget(Position currentNeibgh, WorldMap map, Position endPos)
     {
         if(currentNeibgh.equals(endPos))
         {
             return true;
         }
-        return map.isPosNull(currentNeibgh);
+        return isEmpty(currentNeibgh, map);
     }
-    private boolean isEmptyCell(Position currentNeibgh, WorldMap map)
-    {
-        return map.isPosNull(currentNeibgh);
-    }
-    private boolean nodeInVisited()
+    private static boolean nodeInVisited()
     {
         return visited.contains(node);
     }

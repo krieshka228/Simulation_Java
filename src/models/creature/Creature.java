@@ -45,5 +45,5 @@ public abstract class Creature extends Entity
         }
     }
     public abstract void takeDamage();
-    public abstract void makeBite(Entity entity, WorldMap map, EntitySpawner entitySpawner);
+    public abstract void makeBite(Entity entity, WorldMap map);
 }

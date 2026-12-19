@@ -1,4 +1,4 @@
-package Actions;
+package actions;
 
 public interface Action {
     void execute();

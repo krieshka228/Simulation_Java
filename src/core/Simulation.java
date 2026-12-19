@@ -1,21 +1,17 @@
 package core;
 
-import Actions.InitActions;
-import Actions.TurnActions;
-import config.SimulationConfig;
+import actions.InitActions;
+import actions.TurnActions;
 import models.WorldMap;
 import models.creature.Herbivore;
 import models.creature.Predator;
 import utils.EntitySpawner;
-import utils.PathFinder;
-import utils.Renderer;
+import utils.WorldMapRenderer;
 
 import java.io.IOException;
 
 public class Simulation implements Runnable {
     private WorldMap map;
-    private Renderer renderer;
-    private PathFinder pathFinder = new PathFinder();
     private InitActions initActions;
     private TurnActions turnActions;
     private Thread simulationThread;
@@ -25,12 +21,10 @@ public class Simulation implements Runnable {
     private static final int ENTER_SYMBOL = 10;
     public static int counter;
 
-    public Simulation() {
-        map = new WorldMap(SimulationConfig.MAP_XMAX, SimulationConfig.MAP_YMAX);
-        renderer = new Renderer(map);
-        EntitySpawner entitySpawner = new EntitySpawner(map);
-        initActions = new InitActions(map, entitySpawner, pathFinder);
-        turnActions = new TurnActions(map,pathFinder,renderer);
+    public Simulation(int mapWidthMax, int mapHeightMax) {
+        map = new WorldMap(mapWidthMax, mapHeightMax);
+        initActions = new InitActions(map);
+        turnActions = new TurnActions(map);
         simulationThread = new Thread(this);
         running = false;
         paused = false;
@@ -43,7 +37,7 @@ public class Simulation implements Runnable {
         while(running)
         {
             nextTurn();
-            renderer.drawMap();
+            WorldMapRenderer.render(map);
             counter++;
             if(isGameOver())
             {
@@ -94,11 +88,11 @@ public class Simulation implements Runnable {
         boolean herbIsOver = true;
         boolean predIsOver = true;
         var entities = map.getEntityes();
-        for (var e : entities) {
-            if (Herbivore.class.isInstance(e)) {
+        for (var entity : entities) {
+            if (Herbivore.class.isInstance(entity)) {
                 herbIsOver = false;
             }
-            else if (Predator.class.isInstance(e)) {
+            else if (Predator.class.isInstance(entity)) {
                 predIsOver = false;
             }
         }

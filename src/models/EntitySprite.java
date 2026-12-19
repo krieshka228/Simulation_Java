@@ -1,9 +1,5 @@
 package models;
 
-import config.SimulationConfig;
-import models.creature.Herbivore;
-import models.creature.Predator;
-
 public enum EntitySprite
 {
     H("🐰"),
