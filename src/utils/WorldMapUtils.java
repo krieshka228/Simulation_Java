@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class WorldMapUtils {
+    private WorldMapUtils(){}
     public static boolean isEmpty(Position pos, WorldMap map) {
         return map.GetEntity(pos) == null;
     }

@@ -3,7 +3,6 @@ package models.creature;
 import utils.EntitySpawner;
 import models.WorldMap;
 import models.Entity;
-import models.EntityType;
 
 public final class Predator extends Creature
 {
@@ -19,11 +18,6 @@ public final class Predator extends Creature
     public int getDamage()
     {
         return damage;
-    }
-
-    public EntityType getType()
-    {
-        return EntityType.PREDATOR;
     }
 
     public void takeDamage()

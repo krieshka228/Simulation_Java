@@ -28,7 +28,7 @@ public final class WorldMapRenderer
                 Position position = new Position(i,j);
                 Entity getEntity = map.GetEntity(position);
                 if(getEntity == null) System.out.print(EMPTY_CELL_SYMBOL);
-                else System.out.print(EntitySprite.getSymbol(getEntity.getType()));
+                else System.out.print(SpriteFactory.getSymbol(getEntity));
             }
         }
         System.out.println();

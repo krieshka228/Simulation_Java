@@ -1,10 +1,8 @@
 package actions;
 
-import utils.EntitySpawner;
 import utils.BfsPathFinder;
 import models.WorldMap;
 import models.Entity;
-import models.EntityType;
 import models.Grass;
 import models.creature.Creature;
 import models.creature.Herbivore;
@@ -90,7 +88,7 @@ public class TurnActions implements Action
     private void goEat(Creature creature)
     {
         var neiborghsPos = BfsPathFinder.getNeighbors(map.GetPosEntity(creature).get());
-        if(creature.getType() == EntityType.HERBIVORE)
+        if(Herbivore.class.isInstance(creature))
         {
             var currentHerbivore = (Herbivore) creature;
             for(var neibghPos : neiborghsPos)
@@ -102,7 +100,7 @@ public class TurnActions implements Action
                 }
             }
         }
-        if(creature.getType() == EntityType.PREDATOR)
+        if(Predator.class.isInstance(creature))
         {
             var currentPredator = (Predator) creature;
             for(var neibghPos : neiborghsPos)
