@@ -1,9 +1,12 @@
 package models.creature;
 
 import utils.BfsPathFinder;
+import utils.CreatureUtils;
 import utils.EntitySpawner;
 import models.WorldMap;
 import models.Entity;
+
+import static utils.CreatureUtils.creatureGoEat;
 
 public final class Predator extends Creature
 {
@@ -49,6 +52,7 @@ public final class Predator extends Creature
     @Override
     public void makeMove(WorldMap map)
     {
+        creatureGoEat(this, map);
         var path = BfsPathFinder.find(map,this, Herbivore.class);
         for (int i = 0; i < getMoveSpeed(); i++) {
             if(!path.isEmpty()) {

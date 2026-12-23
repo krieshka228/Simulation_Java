@@ -11,78 +11,39 @@ import utils.WorldMapRenderer;
 import java.io.IOException;
 import java.util.List;
 
-public class Simulation implements Runnable {
+public class Simulation{
     private WorldMap map;
-    private Thread simulationThread;
-    private volatile boolean running;
-    private volatile boolean paused;
-    private Object pauseLock;
     private static final int ENTER_SYMBOL = 10;
     private static final String TEXT_FOR_PAUSE = "Нажмите enter для паузы или запуска симуляции.";
     private static final String TEXT_FOR_COUNTER = "Ход: ";
     public static int counter;
     private static final int TIME_PAUSE = 1000;
-    private final List<Action> initActions = List.of(new initWorldMapAction(map));
-    private final List<Action> turnActions = List.of(new creatureTurnActions(map));
+    private final List<Action> initActions;
+    private final List<Action> turnActions;
+    private boolean isRunning;
 
     public Simulation(WorldMap map) {
         this.map = map;
-        simulationThread = new Thread(this);
-        running = false;
-        paused = false;
-        pauseLock = new Object();
+        initActions = List.of(new initWorldMapAction(map));
+        turnActions = List.of(new creatureTurnActions(map));
         executeActions(initActions);
     }
-    @Override
-    public void run()
+
+    public void startSimulation()
     {
+        isRunning = true;
         counter = 0;
-        while(running)
-        {
+        while(isRunning) {
+            if (isGameOver()) {
+            isRunning = false;
+            continue;
+        }
             nextTurn();
             WorldMapRenderer.render(map);
             printInfo();
             startPause();
             counter++;
-            if(isGameOver())
-            {
-                running = false;
-                continue;
-            }
-            if(paused)
-            {
-                synchronized (pauseLock)
-                {
-                    try {
-                        pauseLock.wait();
-                    }catch (InterruptedException e)
-                    {
-                       return;
-                    }
-                }
-            }
 
-        }
-    }
-
-    public void startSimulation()
-    {
-        running = true;
-        simulationThread.start();
-    }
-    public void setPaused()
-    {
-        if(paused)
-        {
-            paused = false;
-            synchronized (pauseLock)
-            {
-                pauseLock.notifyAll();
-            }
-        }
-        else
-        {
-            paused = true;
         }
     }
     private void nextTurn()
@@ -104,19 +65,13 @@ public class Simulation implements Runnable {
         return herbIsOver || predIsOver;
     }
     public void pauseSimulation(){
-            int input;
-            while(running)
+            if(isRunning)
             {
-                try {
-                    input = System.in.read();
-                }catch (IOException e)
-                {
-                    return;
-                }
-
-                if (input == ENTER_SYMBOL) {
-                    setPaused();
-                }
+                isRunning = false;
+            }
+            if(!isRunning)
+            {
+                isRunning = true;
             }
 
         }
