@@ -21,8 +21,7 @@ public class WorldMap {
     }
 
     public void setPos(Entity entity, Position newPos) {
-        var pos = GetPosEntity(entity);
-        entityesByPosition.remove(pos);
+        entityesByPosition.values().remove(entity);
         entityesByPosition.put(newPos, entity);
     }
 
@@ -53,7 +52,7 @@ public class WorldMap {
     }
 
     public void removeEntity(Entity entity) {
-        entityesByPosition.remove(GetPosEntity(entity));
+        entityesByPosition.values().remove(entity);
     }
 
     public <T extends Entity> List<T> getEntityOfType(Class<T> clazz)

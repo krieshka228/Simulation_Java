@@ -1,12 +1,13 @@
 package models.creature;
 
+import utils.BfsPathFinder;
 import utils.EntitySpawner;
 import models.WorldMap;
 import models.Entity;
 
 public final class Predator extends Creature
 {
-    private static final int DAMAGE_FOR_PREDATOR = 2;
+    private static final int DAMAGE_FOR_PREDATOR = 1;
     private static final int HP_PREDATOR = 20;
     private final int DAMAGE_PREDATOR = 10;
     private int damage;
@@ -20,35 +21,42 @@ public final class Predator extends Creature
         return damage;
     }
 
-    public void takeDamage()
+    public void takeDamage(WorldMap map)
     {
-        var newHp = getHp() - DAMAGE_FOR_PREDATOR;
-        setHp(newHp);
+        var nextHp = getHp() - DAMAGE_FOR_PREDATOR;
+        if(nextHp <= 0)
+        {
+            map.removeEntity(this);
+            return;
+        }
+        setHp(nextHp);
     }
     public void makeBite(Entity entity, WorldMap map) {
         var currentHp = getHp();
         var targetHerbivore = (Herbivore) entity;
-        var newHp = currentHp + DAMAGE_PREDATOR;
-        if (newHp > HP_PREDATOR) {
-            targetHerbivore.takeDamage();
+        var nextHp = currentHp + DAMAGE_PREDATOR;
+        if (nextHp > HP_PREDATOR) {
+            targetHerbivore.takeDamage(map);
             setHp(HP_PREDATOR);
             map.removeEntity(targetHerbivore);
             EntitySpawner.spawnPredator(map);
         } else
         {
-            targetHerbivore.takeDamage();
-            setHp(newHp);
+            targetHerbivore.takeDamage(map);
+            setHp(nextHp);
         }
     }
     @Override
     public void makeMove(WorldMap map)
     {
-        var path = getPath();
-        for(int i = 0; i < this.getMoveSpeed(); i++)
-        {
-            var onePos = path.removeFirst();
-            map.setPos(this, onePos);
-            takeDamage();
+        var path = BfsPathFinder.find(map,this, Herbivore.class);
+        for (int i = 0; i < getMoveSpeed(); i++) {
+            if(!path.isEmpty()) {
+                var onePos = path.removeFirst();
+                map.setPos(this, onePos);
+                takeDamage(map);
+            }
         }
     }
+
 }

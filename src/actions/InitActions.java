@@ -26,7 +26,6 @@ public class InitActions implements Action
             EntitySpawner.spawnStaticObjects(map);
             EntitySpawner.spawnHerbivore(map);
             EntitySpawner.spawnPredator(map);
-
         }while (!BfsPathFinder.isValidSpawn(map));
     }
 

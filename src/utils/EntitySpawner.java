@@ -20,20 +20,26 @@ public final class EntitySpawner
 
     public static final double FILL_RATIO  = 0.3;
     private EntitySpawner() {}
-    public static void spawnStaticObject(Entity entity, WorldMap map)
+    public static void spawnStaticObject(Class<? extends Entity> staticObject, WorldMap map)
     {
         Random random = new Random();
         int count = 1 + random.nextInt(getMaxQuantityStaticObject(map));
         for(int i = 0; i < count; i++)
         {
-            spawnEntity(entity, map);
+            try {
+                var entity = staticObject.getDeclaredConstructor().newInstance();
+                spawnEntity(entity, map);
+            } catch (ReflectiveOperationException e) {
+                throw new RuntimeException("Не удалось создать " + staticObject.getName(), e);
+            }
+
         }
     }
     public static void spawnStaticObjects(WorldMap map)
     {
-        spawnStaticObject(new Grass(), map);
-        spawnStaticObject(new Rock(), map);
-        spawnStaticObject(new Tree(), map);
+        spawnStaticObject(Grass.class, map);
+        spawnStaticObject(Rock.class, map);
+        spawnStaticObject(Tree.class, map);
     }
     public static void spawnGrass(WorldMap map) { spawnEntity(new Grass(), map); }
     public static void spawnHerbivore(WorldMap map)

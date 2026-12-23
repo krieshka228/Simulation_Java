@@ -1,5 +1,6 @@
 package utils;
 
+import models.Entity;
 import models.WorldMap;
 import models.Position;
 
@@ -18,8 +19,9 @@ public final class BfsPathFinder {
     private static Position node;
     private BfsPathFinder(){}
 
-    public static List<Position> find(WorldMap map, Position start, Position end)
+    public static List<Position> find(WorldMap map, Entity currentEntity, Class<? extends Entity> target)
     {
+        Position start = map.GetPosEntity(currentEntity).get();
         deque.clear();
         visited.clear();
         startL.clear();
@@ -31,30 +33,23 @@ public final class BfsPathFinder {
             path = deque.removeFirst();
             node = path.get(path.size() - 1);
 
-            if(nodeInVisited() || node == null)
+            if(nodeInVisited())
             {
                 continue;
             }
-            if(node.equals(end))
+            if(target.isInstance(map.GetEntity(node)))
             {
                 path.removeFirst();
-                path.removeLast();
+                if(path.size() > 0)
+                {
+                    path.removeLast();
+                }
                 return path;
             }
             visited.add(node);
             for(var neighb : getNeighbors(node))
             {
-                if(isValidPos(neighb, map) && isEmptyCellOrTarget(neighb,map,end))
-                {
-                    List<Position> nextPath = new ArrayList<>();
-                    for (int i = 0; i < path.size(); i++)
-                    {
-                        nextPath.add(path.get(i));
-                    }
-                    nextPath.add(neighb);
-                    deque.add(nextPath);
-                }
-
+                addCurrentPath(neighb, map, node, target);
             }
         }
         return Collections.emptyList();
@@ -63,6 +58,7 @@ public final class BfsPathFinder {
     {
         var emptyPos = getEmptyPos(map);
         var start  = findStartPosition(map);
+        if(start.isEmpty()) { return  false;}
         Deque<Position> deque1 = new ArrayDeque<>();
         visited.clear();
 
@@ -113,9 +109,9 @@ public final class BfsPathFinder {
         neighbors.add(new Position(node.x(), node.y() + 1));
         return neighbors;
     }
-    private static boolean isEmptyCellOrTarget(Position currentNeibgh, WorldMap map, Position endPos)
+    private static boolean isEmptyCellOrTarget(Position currentNeibgh, WorldMap map, Class<? extends  Entity> target)
     {
-        if(currentNeibgh.equals(endPos))
+        if(target.isInstance(map.GetEntity(currentNeibgh)))
         {
             return true;
         }
@@ -124,5 +120,18 @@ public final class BfsPathFinder {
     private static boolean nodeInVisited()
     {
         return visited.contains(node);
+    }
+    private static void addCurrentPath(Position neighb, WorldMap map, Position node, Class<? extends Entity> target)
+    {
+        if(isValidPos(neighb, map) && isEmptyCellOrTarget(neighb,map,target))
+        {
+            List<Position> nextPath = new ArrayList<>();
+            for (int i = 0; i < path.size(); i++)
+            {
+                nextPath.add(path.get(i));
+            }
+            nextPath.add(neighb);
+            deque.add(nextPath);
+        }
     }
 }

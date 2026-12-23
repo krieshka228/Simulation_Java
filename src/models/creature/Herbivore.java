@@ -1,5 +1,7 @@
 package models.creature;
 
+import models.Grass;
+import utils.BfsPathFinder;
 import utils.EntitySpawner;
 import models.WorldMap;
 import models.Entity;
@@ -7,7 +9,7 @@ import models.Entity;
 public final class Herbivore extends Creature
 {
     private static final int HP_HERBIVORE = 20;
-    private final int DAMAGE_PREDATOR = 10;
+    private static final int DAMAGE_PREDATOR = 10;
 
     public Herbivore(int hp, int moveSpeed)
     {
@@ -15,25 +17,39 @@ public final class Herbivore extends Creature
     }
 
 
-    public void takeDamage()
+    public void takeDamage(WorldMap map)
     {
-        var newHp = getHp() - DAMAGE_PREDATOR;
-        setHp(newHp);
+        var nextHp = getHp() - DAMAGE_PREDATOR;
+        setHp(nextHp);
     }
     public void makeBite(Entity entity, WorldMap map)
     {
         var currentHp = getHp();
-        var newHp = currentHp + DAMAGE_PREDATOR;
-        if(newHp > HP_HERBIVORE)
+        var nextHp = currentHp + DAMAGE_PREDATOR;
+        if(nextHp > HP_HERBIVORE)
         {
             setHp(HP_HERBIVORE);
             map.removeEntity(entity);
-            EntitySpawner.spawnGrass(map);
+
             EntitySpawner.spawnHerbivore(map);
         }
         else
         {
-            setHp(newHp);
+            map.removeEntity(entity);
+            EntitySpawner.spawnGrass(map);
+            setHp(nextHp);
+        }
+
+    }
+    public void makeMove(WorldMap map)
+    {
+        var path = BfsPathFinder.find(map,this, Grass.class);
+
+            for (int i = 0; i < getMoveSpeed(); i++) {
+                if(!path.isEmpty()) {
+                    var onePos = path.removeFirst();
+                    map.setPos(this, onePos);
+            }
         }
     }
 }

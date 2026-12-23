@@ -11,7 +11,6 @@ public abstract class Creature extends Entity
 {
     private int hp;
     private int moveSpeed;
-    private List<Position> path;
     public Creature(int hp, int moveSpeed)
     {
         this.hp = hp;
@@ -29,21 +28,11 @@ public abstract class Creature extends Entity
     {
         return moveSpeed;
     }
-    public List<Position> getPath(){ return  path; }
-    public void setPath(List<Position> newPath) { path = newPath; }
     public void setMoveSpeed(int newMoveSpeed)
     {
         moveSpeed = newMoveSpeed;
     }
-    public void makeMove(WorldMap map)
-    {
-        var path = getPath();
-        for(int i = 0; i < moveSpeed; i++)
-        {
-            var onePos = path.removeFirst();
-            map.setPos(this, onePos);
-        }
-    }
-    public abstract void takeDamage();
+    public abstract void makeMove(WorldMap map);
+    public abstract void takeDamage(WorldMap map);
     public abstract void makeBite(Entity entity, WorldMap map);
 }
