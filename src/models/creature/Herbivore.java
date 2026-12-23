@@ -30,7 +30,7 @@ public final class Herbivore extends Creature
         {
             setHp(HP_HERBIVORE);
             map.removeEntity(entity);
-
+            EntitySpawner.spawnGrass(map);
             EntitySpawner.spawnHerbivore(map);
         }
         else

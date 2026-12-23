@@ -23,7 +23,7 @@ public final class WorldMapRenderer
         for(int i = 0; i < mapWigth; i++)
         {
             System.out.println();
-            for(int j = 0; j < mapHeight; j++)
+            for(int j = mapHeight; j > 0 ; j--)
             {
                 Position position = new Position(i,j);
                 Entity getEntity = map.GetEntity(position);
