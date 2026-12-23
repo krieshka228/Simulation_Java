@@ -3,7 +3,6 @@ package actions;
 import models.Position;
 import utils.BfsPathFinder;
 import models.WorldMap;
-import models.Entity;
 import models.Grass;
 import models.creature.Creature;
 import models.creature.Herbivore;
@@ -12,13 +11,13 @@ import models.creature.Predator;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TurnActions implements Action
+public class creatureTurnActions implements Action
 {
     private WorldMap map;
     private List<Herbivore>  herbivores;
     private List<Predator>  predators;
     private List<Creature> creatures;
-    public TurnActions(WorldMap map)
+    public creatureTurnActions(WorldMap map)
     {
         this.map = map;
     }

@@ -6,11 +6,11 @@ import utils.BfsPathFinder;
 
 import static utils.WorldMapUtils.clearMap;
 
-public class InitActions implements Action
+public class initWorldMapAction implements Action
 {
     private WorldMap map;
 
-    public InitActions(WorldMap map)
+    public initWorldMapAction(WorldMap map)
     {
         this.map = map;
     }
