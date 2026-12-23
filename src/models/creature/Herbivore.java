@@ -45,7 +45,10 @@ public final class Herbivore extends Creature
     }
     public void makeMove(WorldMap map)
     {
-        creatureGoEat(this, map);
+        if(creatureGoEat(this, map))
+        {
+            return;
+        }
         var path = BfsPathFinder.find(map,this, Grass.class);
 
             for (int i = 0; i < getMoveSpeed(); i++) {

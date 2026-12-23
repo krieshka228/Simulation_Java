@@ -52,7 +52,10 @@ public final class Predator extends Creature
     @Override
     public void makeMove(WorldMap map)
     {
-        creatureGoEat(this, map);
+        if(creatureGoEat(this, map))
+        {
+            return;
+        }
         var path = BfsPathFinder.find(map,this, Herbivore.class);
         for (int i = 0; i < getMoveSpeed(); i++) {
             if(!path.isEmpty()) {
