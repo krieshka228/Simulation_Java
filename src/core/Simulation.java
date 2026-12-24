@@ -13,10 +13,10 @@ import java.util.List;
 
 public class Simulation{
     private WorldMap map;
-    private static final int ENTER_SYMBOL = 10;
-    private static final String TEXT_FOR_PAUSE = "Нажмите enter для паузы или запуска симуляции.";
+    private static final String TEXT_FOR_PAUSE = "Введите \"p\" для паузы или запуска симуляции.";
     private static final String TEXT_FOR_COUNTER = "Ход: ";
     public static int counter;
+    private volatile boolean paused;
     private static final int TIME_PAUSE = 1000;
     private final List<Action> initActions;
     private final List<Action> turnActions;
@@ -32,12 +32,17 @@ public class Simulation{
     public void startSimulation()
     {
         isRunning = true;
+        paused = false;
         counter = 0;
         while(isRunning) {
             if (isGameOver()) {
             isRunning = false;
             continue;
         }
+            if(paused)
+            {
+                continue;
+            }
             nextTurn();
             WorldMapRenderer.render(map);
             printInfo();
@@ -65,14 +70,7 @@ public class Simulation{
         return herbIsOver || predIsOver;
     }
     public void pauseSimulation(){
-            if(isRunning)
-            {
-                isRunning = false;
-            }
-            if(!isRunning)
-            {
-                isRunning = true;
-            }
+            paused = !paused;
 
         }
     private void printInfo()

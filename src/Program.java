@@ -1,4 +1,6 @@
+import core.Menu;
 import core.Simulation;
+import core.SimulationThread;
 import models.WorldMap;
 
 public class Program {
@@ -9,9 +11,8 @@ public class Program {
     {
         WorldMap map = new WorldMap(MAP_WIDTHMAX, MAP_HEIGHTMAX);
         Simulation simulation = new Simulation(map);
-        simulation.startSimulation();
-        Thread thread = new Thread(() -> simulation.pauseSimulation());
-        thread.setDaemon(true);
-        thread.start();
+        SimulationThread manager = new SimulationThread(simulation);
+        Menu menu = new Menu(manager);
+        menu.startMenu();
     }
 }

@@ -8,8 +8,9 @@ import models.Position;
 
 public final class WorldMapRenderer
 {
-    private static final String CLEAR_BYTES = "\033c";
     private static final String EMPTY_CELL_SYMBOL = "🔲";
+    private static final String CLEAR_BYTES = "\033c";
+
     private WorldMapRenderer(){}
 
     public static void render(WorldMap map)
@@ -27,13 +28,16 @@ public final class WorldMapRenderer
                 if(getEntity == null) System.out.print(EMPTY_CELL_SYMBOL);
                 else System.out.print(SpriteFactory.getSymbol(getEntity));
             }
+
         }
+
     }
-    private static void consoleClear()
+    public static void consoleClear()
     {
         System.out.print(CLEAR_BYTES);
         System.out.flush();
     }
+
 
 
 }
